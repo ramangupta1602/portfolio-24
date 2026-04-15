@@ -3,10 +3,7 @@ import Image from 'next/image'
 
 export default function Hero() {
   return (
-    <section id="about" style={{
-      minHeight: '100vh', display: 'flex', alignItems: 'center',
-      padding: '0 4rem', position: 'relative', overflow: 'hidden'
-    }}>
+    <section id="about" className="hero-section">
       {/* Background */}
       <div style={{
         position: 'absolute', inset: 0,
@@ -51,20 +48,11 @@ export default function Hero() {
         .btn-outline-hero:hover { border-color: #4fffb0 !important; color: #4fffb0 !important; transform: translateY(-2px); }
       `}</style>
 
-      <div style={{
-        position: 'relative', zIndex: 2, maxWidth: 1100, margin: '0 auto', width: '100%',
-        display: 'grid', gridTemplateColumns: '1fr 380px', gap: '5rem', alignItems: 'center'
-      }}>
+      <div className="hero-grid">
         <div>
           {/* Tag */}
-          <div style={{
-            display: 'inline-flex', alignItems: 'center', gap: '0.5rem',
-            background: 'rgba(78,255,176,0.08)', border: '1px solid rgba(78,255,176,0.2)',
-            color: '#4fffb0', padding: '0.4rem 1rem', borderRadius: 100,
-            fontSize: '0.78rem', fontWeight: 600, letterSpacing: '0.1em',
-            textTransform: 'uppercase', marginBottom: '1.5rem',
-            animation: 'fadeUp 0.6s ease both'
-          }}>
+          <div className="hero-tag"
+            style={{ animation: 'fadeUp 0.6s ease both' }}>
             <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#4fffb0', animation: 'pulseDot 2s infinite', display: 'inline-block' }} />
             Available for Projects
           </div>
@@ -78,25 +66,16 @@ export default function Hero() {
             <span className="hero-title-grad">Gupta</span>
           </h1>
 
-          <p style={{
-            color: '#8892a4', fontSize: '1.1rem', lineHeight: 1.7, marginTop: '1.5rem',
-            maxWidth: 480, animation: 'fadeUp 0.6s 0.2s ease both'
-          }}>
+          <p className="hero-copy-text" style={{ animation: 'fadeUp 0.6s 0.2s ease both' }}>
             React Native Developer with 3.5+ years crafting scalable mobile & web apps.
             Proficient in TypeScript, Redux Toolkit, and seamless API integration.
           </p>
 
-          <div style={{ display: 'flex', gap: '1rem', marginTop: '2.5rem', animation: 'fadeUp 0.6s 0.3s ease both' }}>
+          <div className="hero-buttons" style={{ animation: 'fadeUp 0.6s 0.3s ease both' }}>
             <a
               href="#contact"
               onClick={e => { e.preventDefault(); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }) }}
               className="btn-primary-hero"
-              style={{
-                background: '#4fffb0', color: '#060a12', padding: '0.8rem 2rem',
-                borderRadius: 8, fontWeight: 700, fontSize: '0.9rem',
-                textDecoration: 'none', letterSpacing: '0.02em', transition: 'all 0.2s',
-                cursor: 'none', display: 'inline-block'
-              }}
             >
               Get In Touch
             </a>
@@ -104,21 +83,15 @@ export default function Hero() {
               href="/RamanGupta_Resume.pdf"
               download
               className="btn-outline-hero"
-              style={{
-                border: '1px solid #1e2d45', color: '#f0f4ff', padding: '0.8rem 2rem',
-                borderRadius: 8, fontWeight: 600, fontSize: '0.9rem',
-                textDecoration: 'none', transition: 'all 0.2s', cursor: 'none',
-                display: 'inline-block'
-              }}
             >
               ⬇ Download Resume
             </a>
           </div>
 
           {/* Stats */}
-          <div style={{ display: 'flex', gap: '2.5rem', marginTop: '3rem', animation: 'fadeUp 0.6s 0.35s ease both' }}>
+          <div className="hero-stats" style={{ animation: 'fadeUp 0.6s 0.35s ease both' }}>
             {[['3.5+', 'Years Exp'], ['8+', 'Projects'], ['5+', 'Tech Stacks']].map(([num, label]) => (
-              <div key={label}>
+              <div key={label} className="hero-stat">
                 <span style={{ display: 'block', fontFamily: 'Syne,sans-serif', fontSize: '2rem', fontWeight: 800, color: '#4fffb0' }}>{num}</span>
                 <span style={{ display: 'block', fontSize: '0.78rem', color: '#8892a4', textTransform: 'uppercase', letterSpacing: '0.08em', marginTop: '0.2rem' }}>{label}</span>
               </div>
@@ -127,10 +100,10 @@ export default function Hero() {
         </div>
 
         {/* Photo */}
-        <div style={{ position: 'relative', animation: 'fadeUp 0.6s 0.15s ease both' }}>
-          <div style={{ position: 'absolute', top: -16, right: -16, width: '60%', height: '60%', border: '1.5px solid rgba(78,255,176,0.3)', borderRadius: 20, zIndex: -1 }} />
-          <div style={{ position: 'absolute', bottom: -16, left: -16, width: '50%', height: '50%', border: '1.5px solid rgba(162,89,255,0.2)', borderRadius: 20, zIndex: -1 }} />
-          <div style={{ width: '100%', aspectRatio: '3/4', borderRadius: 20, overflow: 'hidden', border: '1px solid #1e2d45', position: 'relative' }}>
+        <div className="hero-photo-wrapper">
+          <div className="hero-photo-frame" />
+          <div className="hero-photo-frame-secondary" />
+          <div className="hero-photo-card">
             <Image
               src="/photo.jpg"
               alt="Raman Gupta"

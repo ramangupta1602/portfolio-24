@@ -38,13 +38,13 @@ export default function Experience() {
   }, [])
 
   return (
-    <section id="experience" ref={ref} style={{ padding: '6rem 4rem' }}>
-      <div style={{ maxWidth: 1100, margin: '0 auto' }}>
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: '#4fffb0', fontSize: '0.78rem', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: '0.8rem' }}>
-          <span style={{ width: 20, height: 1.5, background: '#4fffb0', display: 'inline-block' }} />
+    <section id="experience" ref={ref} className="experience-section">
+      <div className="section-container">
+        <div className="section-heading">
+          <span />
           Where I&apos;ve worked
         </div>
-        <h2 className="fade-in" style={{ fontFamily: 'Syne,sans-serif', fontSize: 'clamp(2rem,3.5vw,3rem)', fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1.1, marginBottom: '3rem' }}>
+        <h2 className="fade-in section-title">
           Experience
         </h2>
         {experiences.map((exp, i) => (

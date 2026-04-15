@@ -64,16 +64,16 @@ export default function Projects() {
   }, [])
 
   return (
-    <section id="projects" ref={ref} style={{ background: '#0d1320', padding: '6rem 4rem' }}>
-      <div style={{ maxWidth: 1100, margin: '0 auto' }}>
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: '#4fffb0', fontSize: '0.78rem', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: '0.8rem' }}>
-          <span style={{ width: 20, height: 1.5, background: '#4fffb0', display: 'inline-block' }} />
+    <section id="projects" ref={ref} className="projects-section">
+      <div className="section-container">
+        <div className="section-heading">
+          <span />
           What I&apos;ve built
         </div>
-        <h2 className="fade-in" style={{ fontFamily: 'Syne,sans-serif', fontSize: 'clamp(2rem,3.5vw,3rem)', fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1.1, marginBottom: '3rem' }}>
+        <h2 className="fade-in section-title">
           Projects
         </h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px,1fr))', gap: '1.5rem' }}>
+        <div className="proj-grid">
           {projects.map((p, i) => (
             <div key={p.title} className="fade-in proj-card" style={{ animationDelay: `${i * 0.06}s` }}>
               <div style={{ fontSize: '1.8rem', marginBottom: '1rem' }}>{p.icon}</div>

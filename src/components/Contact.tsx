@@ -24,65 +24,72 @@ export default function Contact() {
     setSent(true)
   }
 
-  const inputStyle = {
-    background: '#0d1929', border: '1px solid #1e2d45', borderRadius: 10,
-    padding: '0.9rem 1.1rem', color: '#f0f4ff', fontFamily: 'Space Grotesk, sans-serif',
-    fontSize: '0.95rem', outline: 'none', width: '100%',
-    transition: 'border-color 0.2s'
-  }
-  const labelStyle = {
-    fontSize: '0.82rem', fontWeight: 600 as const, color: '#8892a4',
-    letterSpacing: '0.06em', textTransform: 'uppercase' as const, display: 'block', marginBottom: '0.4rem'
-  }
-
   return (
-    <section id="contact" ref={ref} style={{ background: '#0d1320', padding: '6rem 4rem' }}>
-      <div style={{ maxWidth: 700, margin: '0 auto' }}>
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: '#4fffb0', fontSize: '0.78rem', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: '0.8rem' }}>
-          <span style={{ width: 20, height: 1.5, background: '#4fffb0', display: 'inline-block' }} />
+    <section id="contact" ref={ref} className="contact-section">
+      <div className="section-container" style={{ maxWidth: 700 }}>
+        <div className="section-heading">
+          <span />
           Say hello
         </div>
-        <h2 className="fade-in" style={{ fontFamily: 'Syne,sans-serif', fontSize: 'clamp(2rem,3.5vw,3rem)', fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1.1, marginBottom: '1rem' }}>
+        <h2 className="fade-in section-title" style={{ marginBottom: '1rem' }}>
           Get In Touch
         </h2>
-        <p className="fade-in" style={{ color: '#8892a4', marginBottom: '2rem', fontSize: '0.95rem', lineHeight: 1.7 }}>
+        <p className="fade-in contact-info">
           📧 ramangupta1602@gmail.com &nbsp;·&nbsp; 📱 7580867334 &nbsp;·&nbsp; 📍 New Delhi
         </p>
 
         <div className="fade-in" style={{ display: 'flex', flexDirection: 'column', gap: '1.2rem' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.2rem' }}>
+          <div className="contact-grid">
             <div>
-              <label style={labelStyle}>Your Name</label>
-              <input style={inputStyle} placeholder="John Doe" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })}
-                onFocus={e => e.target.style.borderColor = '#4fffb0'}
-                onBlur={e => e.target.style.borderColor = '#1e2d45'} />
+              <label className="contact-label">Your Name</label>
+              <input
+                className="contact-input"
+                placeholder="John Doe"
+                value={form.name}
+                onChange={e => setForm({ ...form, name: e.target.value })}
+                onFocus={e => e.currentTarget.style.borderColor = '#4fffb0'}
+                onBlur={e => e.currentTarget.style.borderColor = '#1e2d45'}
+              />
             </div>
             <div>
-              <label style={labelStyle}>Your Email</label>
-              <input style={inputStyle} type="email" placeholder="john@example.com" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })}
-                onFocus={e => e.target.style.borderColor = '#4fffb0'}
-                onBlur={e => e.target.style.borderColor = '#1e2d45'} />
+              <label className="contact-label">Your Email</label>
+              <input
+                className="contact-input"
+                type="email"
+                placeholder="john@example.com"
+                value={form.email}
+                onChange={e => setForm({ ...form, email: e.target.value })}
+                onFocus={e => e.currentTarget.style.borderColor = '#4fffb0'}
+                onBlur={e => e.currentTarget.style.borderColor = '#1e2d45'}
+              />
             </div>
           </div>
           <div>
-            <label style={labelStyle}>Subject</label>
-            <input style={inputStyle} placeholder="Project discussion, job opportunity…" value={form.subject} onChange={e => setForm({ ...form, subject: e.target.value })}
-              onFocus={e => e.target.style.borderColor = '#4fffb0'}
-              onBlur={e => e.target.style.borderColor = '#1e2d45'} />
+            <label className="contact-label">Subject</label>
+            <input
+              className="contact-input"
+              placeholder="Project discussion, job opportunity…"
+              value={form.subject}
+              onChange={e => setForm({ ...form, subject: e.target.value })}
+              onFocus={e => e.currentTarget.style.borderColor = '#4fffb0'}
+              onBlur={e => e.currentTarget.style.borderColor = '#1e2d45'}
+            />
           </div>
           <div>
-            <label style={labelStyle}>Message</label>
-            <textarea style={{ ...inputStyle, minHeight: 130, resize: 'vertical' }} placeholder="Tell me about your project or opportunity…" value={form.message} onChange={e => setForm({ ...form, message: e.target.value })}
-              onFocus={e => e.target.style.borderColor = '#4fffb0'}
-              onBlur={e => e.target.style.borderColor = '#1e2d45'} />
+            <label className="contact-label">Message</label>
+            <textarea
+              className="contact-input"
+              style={{ minHeight: 130, resize: 'vertical' }}
+              placeholder="Tell me about your project or opportunity…"
+              value={form.message}
+              onChange={e => setForm({ ...form, message: e.target.value })}
+              onFocus={e => e.currentTarget.style.borderColor = '#4fffb0'}
+              onBlur={e => e.currentTarget.style.borderColor = '#1e2d45'}
+            />
           </div>
           <button
+            className="contact-button"
             onClick={handleSubmit}
-            style={{
-              background: '#4fffb0', color: '#060a12', border: 'none', borderRadius: 10,
-              padding: '1rem 2rem', fontFamily: 'Space Grotesk, sans-serif',
-              fontSize: '1rem', fontWeight: 700, cursor: 'none', transition: 'all 0.2s', marginTop: '0.5rem'
-            }}
             onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.transform = 'translateY(-2px)'; (e.currentTarget as HTMLButtonElement).style.boxShadow = '0 12px 30px rgba(78,255,176,0.3)' }}
             onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.transform = ''; (e.currentTarget as HTMLButtonElement).style.boxShadow = '' }}
           >
